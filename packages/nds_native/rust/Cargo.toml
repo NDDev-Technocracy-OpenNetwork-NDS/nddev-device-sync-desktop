@@ -44,6 +44,8 @@ jni-legacy = { package = "jni", version = "0.21.1" }
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 # The agent cache client brings Rustls into the browser bindings.
 rustls-pki-types = { version = "1.16.0", features = ["web"] }
+# sqlite-wasm-rs 0.6 moved the JS host hooks behind the opt-in wasm-bindgen feature.
+sqlite-wasm-rs = { version = "=0.6.3", features = ["wasm-bindgen"] }
 tsify = { version = "=0.5.8", default-features = false, features = ["js"], optional = true }
 wasm-bindgen="=0.2.130"
 wasm-bindgen-futures="=0.4.80"

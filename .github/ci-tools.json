@@ -2,7 +2,42 @@
   "schema_version": 1,
   "assets": [
     {
+      "repository": "EmbarkStudios/cargo-deny",
+      "tag": "0.22.2",
+      "asset": 801043672,
+      "size": 5045939,
+      "sha256": "9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf",
+      "file": "cargo-deny-0.22.2-x86_64-unknown-linux-musl.tar.gz",
+      "members": [
+        {
+          "path": "cargo-deny-0.22.2-x86_64-unknown-linux-musl/cargo-deny",
+          "size": 9049584,
+          "sha256": "da62dad53fba572b3757248afee158e1d9e235f87d4e4956bf6d197ee9d6abc2",
+          "file": "cargo-deny",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "repository": "nextest-rs/nextest",
+      "tag": "cargo-nextest-0.9.152",
+      "asset": 745393828,
+      "size": 10009996,
+      "sha256": "521c5f790ed07ee69d0a88403d9d86a8c8ab27977f12fc73f22aa4e7e14a0f71",
+      "file": "cargo-nextest-0.9.152-x86_64-unknown-linux-musl.tar.gz",
+      "members": [
+        {
+          "path": "cargo-nextest",
+          "size": 27770528,
+          "sha256": "48b24b85406132894d2fe89d25fd8397e92afe3027ded337ca99f09f92c783d5",
+          "file": "cargo-nextest",
+          "executable": true
+        }
+      ]
+    },
+    {
       "repository": "rustsec/rustsec",
+      "tag": "cargo-audit/v0.23.0",
       "asset": 731642913,
       "size": 6481356,
       "sha256": "4f01c74ed84b2dffd0b1d37012a62cdf2a92c96e25bdf8eec7fcc0d4d3eb7811",

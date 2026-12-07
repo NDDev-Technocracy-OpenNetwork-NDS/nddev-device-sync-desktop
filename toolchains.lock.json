@@ -1,23 +1,23 @@
 {
-  "flutter": "3.47.7",
-  "dart": "3.13.5",
-  "python": "3.15.0",
+  "flutter": "3.50.1",
+  "dart": "3.14.0",
+  "python": "3.15.2",
   "archives": {
     "Linux-x86_64": {
-      "archive": "stable/linux/flutter_linux_3.47.7-stable.tar.xz",
-      "sha256": "af7455f540df951184c7953fbe3cf884766e7541dacf8571f9f582db03dd6230"
+      "archive": "stable/linux/flutter_linux_3.50.1-stable.tar.xz",
+      "sha256": "4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678"
     },
     "Darwin-x86_64": {
-      "archive": "stable/macos/flutter_macos_3.47.7-stable.zip",
-      "sha256": "17d39b000a5d0681e3f7b61a105a36f6f31dd41ab9073f625fd466f38035f901"
+      "archive": "stable/macos/flutter_macos_3.50.1-stable.zip",
+      "sha256": "5c3d3bbabc8edd58eb98605047c59c31a82895cfe7d119318d0f62cdbd5d47ed"
     },
     "Darwin-arm64": {
-      "archive": "stable/macos/flutter_macos_arm64_3.47.7-stable.zip",
-      "sha256": "dd9da574c3168460550117eb0e8dd0313ae934fabf64a82a6d557fff5fd1422e"
+      "archive": "stable/macos/flutter_macos_arm64_3.50.1-stable.zip",
+      "sha256": "872883d49965e0cc1d8e477d2d87f2f45930d13f94b34889e53783586f04c715"
     },
     "Windows-AMD64": {
-      "archive": "stable/windows/flutter_windows_3.47.7-stable.zip",
-      "sha256": "c2c875da25a1a1448d18ee4e8f398b2f6fce888b4775d8f9130538e16d826cb4"
+      "archive": "stable/windows/flutter_windows_3.50.1-stable.zip",
+      "sha256": "33c1e3d4dd08f1136ddb9c7976cfd2b0ab20296f1565b78ba176a4cbb4e140eb"
     }
   }
 }

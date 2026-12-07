@@ -2,6 +2,7 @@
 // these generated-interface fakes supply values and held Futures, never grants.
 import 'dart:async';
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nddev_opennetwork_design_system/opennetwork_design_system.dart';

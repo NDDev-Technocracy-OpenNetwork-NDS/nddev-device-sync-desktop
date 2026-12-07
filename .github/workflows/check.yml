@@ -28,12 +28,12 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.15.0'
+          python-version: '3.15.2'
       - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3
         with:
           just-version: '1.59.0'
       - run: python scripts/bootstrap-ci.py
-      - run: rustup toolchain install 1.100.0 --profile minimal --component rustfmt,clippy
+      - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
       - name: Restore the Cargo dependency and tool cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
@@ -60,18 +60,18 @@ jobs:
       - run: flutter pub get --enforce-lockfile
         working-directory: packages/nds_native
       - name: Prepare the registry's Rust tools
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@6bf36eb2f06db5cfee754b34f0fd3a0783f0dcb5 # v0.6.178
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@50635c46b9d4ac654582ce7fcd0d622da47a0040 # v0.6.210
         with:
-          tools: cargo-nextest@0.9.151,cargo-deny@0.20.2
+          tools: cargo-nextest@0.9.152,cargo-deny@0.22.2
       - name: Prepare cargo-audit by digest
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/release-assets@6bf36eb2f06db5cfee754b34f0fd3a0783f0dcb5 # v0.6.178
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/release-assets@50635c46b9d4ac654582ce7fcd0d622da47a0040 # v0.6.210
         with:
           manifest: .github/ci-tools.json
           directory: ${{ runner.temp }}/ci-tools
           add-to-path: true
       - run: just generated-check
       - run: just verify
-      - run: rustup target add --toolchain 1.100.0 wasm32-unknown-unknown
+      - run: rustup target add --toolchain 1.100.1 wasm32-unknown-unknown
       - run: just browser-check
       - id: design
         shell: bash
@@ -79,9 +79,16 @@ jobs:
           python - <<'PY'
           import json,os,re
           from pathlib import Path
-          sha=json.loads(Path('generated/launcher-provenance.json').read_text())['source']['commit']
+          source=json.loads(Path('generated/launcher-provenance.json').read_text())['source']
+          sha=source['commit']
+          renderer=source['renderer']
+          renderer_python=renderer['python']
           assert re.fullmatch('[a-f0-9]{40}',sha)
-          with open(os.environ['GITHUB_OUTPUT'],'a') as output: output.write('sha='+sha+'\n')
+          if renderer.get('platform')!='Linux-x86_64' or not isinstance(renderer_python,str) or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',renderer_python):
+              raise SystemExit('Expected an exact canonical Linux renderer interpreter')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('sha='+sha+'\n')
+              output.write('renderer_python='+renderer_python+'\n')
           PY
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -89,6 +96,10 @@ jobs:
           ref: ${{ steps.design.outputs.sha }}
           path: vendor/design-system
           persist-credentials: false
+      - name: Select the canonical byte renderer
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ steps.design.outputs.renderer_python }}
       - run: python -m pip install --require-hashes -r vendor/design-system/tools/requirements-icons.txt
       - run: bash vendor/design-system/tools/with-renderer-zlib.sh python vendor/design-system/tools/generate_launchers.py --desktop . --check
       - run: python -S vendor/design-system/tools/generate_launchers.py --desktop . --verify
